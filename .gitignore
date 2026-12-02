@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+.python-version
+*.egg-info
+
+# Virtual environments
+.venv
+.uv
+# === JUPYTER ===
+.ipynb_checkpoints/
+.jupyter/
+
+# === ENV / SECRETS ===
+.env
+.env.*
+!.env.example
+
+# === OS / EDITEUR ===
+.DS_Store
+.vscode/
+.idea/
