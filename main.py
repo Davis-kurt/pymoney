@@ -52,26 +52,39 @@ if choix==2:
     if 100<=montant<=5000:
         frais=50
         if montant+frais<=solde:
-         solde-=(montant+frais)
-         reussi=True
+         confirmation = input("Confirmer le retrait (o/n) ? : ")
+         if confirmation.lower()=="o":
+          solde-=(montant+frais)
+          reussi=True
+         else: print("Opération annulée")
         else: print("Solde insuffisant")
     elif 5001<=montant<=20000:
         frais=150
         if montant+frais<=solde:
-         solde-=(montant+frais)
-         reussi=True
+          confirmation = input("Confirmer le retrait (o/n) ? : ")
+          if confirmation.lower()=="o":
+           solde-=(montant+frais)
+           reussi=True
+          else:print("Opération annulée")
+
         else: print("Solde insuffisant")
     elif 20001<=montant<=100000:
         frais=400
         if montant+frais<=solde:
-         solde-=(montant+frais)
-         reussi=True
+         confirmation = input("Confirmer le retrait (o/n) ? : ")
+         if confirmation.lower()=="o":
+          solde-=(montant+frais)
+          reussi=True
+         else: print("Opération annulée")
         else: print("Solde insuffisant")
     elif 100001<=montant<=500000:
         frais=1000
         if montant+frais<=solde:
-         solde-=(montant+frais)
-         reussi=True
+         confirmation = input("Confirmer le retrait (o/n) ? : ")
+         if confirmation.lower()=="o":
+          solde-=(montant+frais)
+          reussi=True
+         else: print("Opération annulée")
         else: print("Solde insuffisant")
     elif montant>500000:
         print("Montant supérieur au montant maximum valide")
@@ -84,5 +97,8 @@ if reussi==True:
  print(f"Opération : {ope}")
  print(f"Montant   : {montant} FCFA")
  print(f"Frais     : {frais} FCFA")
- print(f"Solde     : {solde} FCFA")
+ alerte =""
+ if solde<1000:
+    alerte="🔴"
+ print(f"Solde     : {solde} FCFA {alerte}")
  print("============================")
