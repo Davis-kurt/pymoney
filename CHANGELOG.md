@@ -21,5 +21,4 @@
 
 ## Documentation
 
-- README complet : présentation, fonctionnalités, architecture, installation, utilisation, règles métier, détection de fraude et auteurs.
-- Badges de stack technique et sommaire cliquable.
+- README simple : présentation, fonctionnalités, structure, installation, utilisation, règles métier, détection de fraude et auteurs.
