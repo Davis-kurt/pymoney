@@ -3,7 +3,7 @@
 import random
 from datetime import datetime, timedelta
 
-from config import MONTANT_MIN
+from config import CHEMIN_COMPTES, MONTANT_MIN
 from operations import afficher_historique, calculer_frais_retrait, calculer_frais_transfert
 
 TYPES = ["depot", "retrait", "transfert"]
@@ -61,9 +61,11 @@ def generer_transactions(comptes, n, jours=30, graine=None):
 
 
 if __name__ == "__main__":
-    from donnees import comptes
+    from stockage import charger_comptes, sauvegarder_comptes
 
+    comptes = charger_comptes(CHEMIN_COMPTES)
     generer_transactions(comptes, 20)
+    sauvegarder_comptes(comptes, CHEMIN_COMPTES)
     for numero, compte in comptes.items():
         print(f"\n=== {compte['titulaire']} ({numero}) ===")
         afficher_historique(compte)

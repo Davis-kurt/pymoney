@@ -53,56 +53,56 @@ def sorties_du_jour(compte):
 
 
 def deposer(compte, montant):
-    """Effectue un dépôt. Renvoie (succès, message)."""
+    """Effectue un dépôt. Lève ValueError si l'opération est refusée."""
     if montant < MONTANT_MIN:
-        return False, f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})"
+        raise ValueError(f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})")
     if compte["solde"] + montant > SOLDE_MAX:
-        return False, f"Solde maximum dépassé ({formater_montant(SOLDE_MAX)})"
+        raise ValueError(f"Solde maximum dépassé ({formater_montant(SOLDE_MAX)})")
     compte["solde"] += montant
     ajouter_historique(compte, "depot", montant, 0)
-    return True, f"Dépôt de {formater_montant(montant)}"
+    return f"Dépôt de {formater_montant(montant)}"
 
 
 def retirer(compte, montant):
-    """Effectue un retrait. Renvoie (succès, message)."""
+    """Effectue un retrait. Lève ValueError si l'opération est refusée."""
     if montant < MONTANT_MIN:
-        return False, f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})"
+        raise ValueError(f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})")
     frais = calculer_frais_retrait(montant)
     if frais is None:
-        return False, "Retrait refusé : montant trop élevé"
+        raise ValueError("Retrait refusé : montant trop élevé")
     if montant + frais > compte["solde"]:
-        return False, "Solde insuffisant"
+        raise ValueError("Solde insuffisant")
     if sorties_du_jour(compte) + montant > PLAFOND_JOUR:
-        return False, "Plafond journalier atteint"
+        raise ValueError("Plafond journalier atteint")
     compte["solde"] -= montant + frais
     ajouter_historique(compte, "retrait", montant, frais)
-    return True, f"Retrait de {formater_montant(montant)} (frais : {formater_montant(frais)})"
+    return f"Retrait de {formater_montant(montant)} (frais : {formater_montant(frais)})"
 
 
 def envoyer(comptes, num_source, num_dest, montant):
-    """Effectue un transfert. Renvoie (succès, message)."""
+    """Effectue un transfert. Lève ValueError si l'opération est refusée."""
     if num_dest not in comptes:
-        return False, "Destinataire introuvable"
+        raise ValueError("Destinataire introuvable")
     if num_dest == num_source:
-        return False, "Impossible d'envoyer de l'argent à soi-même"
+        raise ValueError("Impossible d'envoyer de l'argent à soi-même")
     if montant < MONTANT_MIN:
-        return False, f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})"
+        raise ValueError(f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})")
 
     source = comptes[num_source]
     destination = comptes[num_dest]
     frais = calculer_frais_transfert(montant)
 
     if montant + frais > source["solde"]:
-        return False, f"Solde insuffisant ({formater_montant(source['solde'])})"
+        raise ValueError(f"Solde insuffisant ({formater_montant(source['solde'])})")
     if destination["solde"] + montant > SOLDE_MAX:
-        return False, "Le solde du destinataire dépasserait le maximum autorisé"
+        raise ValueError("Le solde du destinataire dépasserait le maximum autorisé")
     if sorties_du_jour(source) + montant > PLAFOND_JOUR:
-        return False, "Plafond journalier atteint"
+        raise ValueError("Plafond journalier atteint")
 
     source["solde"] -= montant + frais
     destination["solde"] += montant
     ajouter_historique(source, "transfert", montant, frais, num_dest)
-    return True, (
+    return (
         f"Transfert de {formater_montant(montant)} vers "
         f"{destination['titulaire']} (frais : {formater_montant(frais)})"
     )
@@ -141,9 +141,16 @@ def connexion(comptes):
         print("Compte introuvable.")
 
 
-def lire_montant(texte):
-    """Lit un montant entier, ou renvoie None si la saisie est invalide."""
-    saisie = input(texte).strip()
-    if not saisie.isdigit():
-        return None
-    return int(saisie)
+def lire_entier(message, minimum):
+    """Lit un entier supérieur ou égal à minimum, en redemandant tant que nécessaire."""
+    while True:
+        saisie = input(message).strip()
+        try:
+            valeur = int(saisie)
+        except ValueError:
+            print("Saisie invalide : entrez un nombre entier.")
+            continue
+        if valeur < minimum:
+            print(f"La valeur doit être au moins {minimum}.")
+            continue
+        return valeur

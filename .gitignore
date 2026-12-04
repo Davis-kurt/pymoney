@@ -23,3 +23,9 @@ wheels/
 .DS_Store
 .vscode/
 .idea/
+
+# === DONNEES LOCALES ===
+comptes.json
+comptes.json.bak
+demo_export.csv
+export_transactions.csv
