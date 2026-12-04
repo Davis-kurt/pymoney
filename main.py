@@ -36,36 +36,36 @@ def main():
             try:
                 message = deposer(compte, montant)
             except ValueError as erreur:
-                print("⛔", erreur)
+                print("Erreur :", erreur)
             else:
                 sauvegarder_comptes(comptes, CHEMIN_COMPTES)
-                print("✅", message)
+                print(message)
         elif choix == 3:
             montant = lire_entier("Montant : ", MONTANT_MIN)
             try:
                 message = retirer(compte, montant)
             except ValueError as erreur:
-                print("⛔", erreur)
+                print("Erreur :", erreur)
             else:
                 sauvegarder_comptes(comptes, CHEMIN_COMPTES)
-                print("✅", message)
+                print(message)
         elif choix == 4:
             num_dest = input("Numéro du destinataire : ").strip()
             montant = lire_entier("Montant : ", MONTANT_MIN)
             try:
                 message = envoyer(comptes, numero, num_dest, montant)
             except ValueError as erreur:
-                print("⛔", erreur)
+                print("Erreur :", erreur)
             else:
                 sauvegarder_comptes(comptes, CHEMIN_COMPTES)
-                print("✅", message)
+                print(message)
         elif choix == 5:
             print("Trier par : 1.Date d'ajout 2.Montant décroissant")
             mode = lire_entier("Votre choix : ", 0)
             afficher_historique(compte, "montant" if mode == 2 else "date")
         elif choix == 6:
             nombre = exporter_csv(comptes, CHEMIN_EXPORT)
-            print(f"✅ {nombre} transaction(s) exportée(s) vers {CHEMIN_EXPORT}")
+            print(f"{nombre} transaction(s) exportée(s) vers {CHEMIN_EXPORT}")
         elif choix == 0:
             print(f"À bientôt {compte['titulaire']} !")
             break
