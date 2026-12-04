@@ -1,4 +1,7 @@
-"""Règles métier de PyMoney."""
+"""Configuration de PyMoney."""
+
+CHEMIN_COMPTES = "comptes.json"
+CHEMIN_EXPORT = "demo_export.csv"
 
 MONTANT_MIN = 100
 SOLDE_MAX = 2_000_000

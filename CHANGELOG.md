@@ -7,3 +7,14 @@
 - Calcul du plafond journalier à partir des dates de l'historique.
 - Ajout du générateur de transactions reproductible avec une graine.
 - Menu principal séparé des fonctions métier.
+
+## Module 6 - PyMoney v0.5
+
+- Les opérations lèvent désormais une `ValueError` au lieu de renvoyer `(bool, message)`.
+- Ajout de `stockage.py` : chargement et sauvegarde JSON, export CSV.
+- Chargement des comptes au démarrage et sauvegarde après chaque opération réussie.
+- Saisies entières robustes avec `lire_entier`.
+- Gestion d'un fichier de comptes absent ou corrompu.
+- Ajout du menu 6 pour exporter toutes les transactions en CSV.
+- Le générateur charge et sauvegarde désormais `comptes.json`.
+- `comptes.json` et l'export CSV ajoutés au `.gitignore`.
