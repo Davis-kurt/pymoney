@@ -1,4 +1,4 @@
-"""Persistance des données PyMoney."""
+"""Sauvegarde et chargement des données."""
 
 import copy
 import csv
@@ -11,11 +11,7 @@ COLONNES_CSV = ["date", "numero", "titulaire", "type", "montant", "frais", "cont
 
 
 def charger_comptes(chemin):
-    """Charge les comptes depuis un fichier JSON.
-
-    Fichier absent : renvoie une copie des comptes de départ.
-    Fichier corrompu : le renomme en .bak et renvoie les comptes de départ.
-    """
+    """Charge les comptes depuis un fichier JSON."""
     if not os.path.exists(chemin):
         return copy.deepcopy(COMPTES_DEPART)
 
@@ -23,7 +19,7 @@ def charger_comptes(chemin):
         with open(chemin, "r", encoding="utf-8") as fichier:
             return json.load(fichier)
     except (json.JSONDecodeError, OSError) as erreur:
-        print(f"⚠️ Fichier de comptes illisible : {erreur}")
+        print(f"Fichier de comptes illisible : {erreur}")
         sauvegarde = chemin + ".bak"
         try:
             os.replace(chemin, sauvegarde)
@@ -40,10 +36,7 @@ def sauvegarder_comptes(comptes, chemin):
 
 
 def exporter_csv(comptes, chemin):
-    """Exporte toutes les transactions de tous les comptes dans un CSV.
-
-    Renvoie le nombre de transactions exportées.
-    """
+    """Exporte toutes les transactions dans un CSV et renvoie leur nombre."""
     nombre = 0
     with open(chemin, "w", encoding="utf-8", newline="") as fichier:
         writer = csv.DictWriter(fichier, fieldnames=COLONNES_CSV)

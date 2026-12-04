@@ -12,12 +12,12 @@ from config import (
 
 
 def formater_montant(montant):
-    """Formate un montant : 12000 -> '12 000 FCFA'."""
+    """Formate un montant en FCFA."""
     return f"{montant:,} FCFA".replace(",", " ")
 
 
 def calculer_frais_retrait(montant):
-    """Renvoie les frais d'un retrait selon la grille, ou None si le montant est trop élevé."""
+    """Renvoie les frais d'un retrait, ou None si le montant est trop élevé."""
     for limite, frais in GRILLE_RETRAIT:
         if montant <= limite:
             return frais
@@ -25,12 +25,12 @@ def calculer_frais_retrait(montant):
 
 
 def calculer_frais_transfert(montant):
-    """Renvoie les frais d'un transfert (1 %, arrondi inférieur)."""
+    """Renvoie les frais d'un transfert (1 %)."""
     return montant * TAUX_TRANSFERT // 100
 
 
 def ajouter_historique(compte, type_op, montant, frais, contrepartie=None):
-    """Ajoute une transaction horodatée à l'historique du compte."""
+    """Ajoute une transaction à l'historique."""
     transaction = {
         "date": datetime.now().isoformat(timespec="seconds"),
         "type": type_op,
@@ -42,7 +42,7 @@ def ajouter_historique(compte, type_op, montant, frais, contrepartie=None):
 
 
 def sorties_du_jour(compte):
-    """Renvoie le total des retraits et transferts effectués aujourd'hui."""
+    """Renvoie le total des sorties du jour."""
     aujourd_hui = date.today().isoformat()
     return sum(
         transaction["montant"]
@@ -53,7 +53,7 @@ def sorties_du_jour(compte):
 
 
 def deposer(compte, montant):
-    """Effectue un dépôt. Lève ValueError si l'opération est refusée."""
+    """Effectue un dépôt. Lève ValueError si refusé."""
     if montant < MONTANT_MIN:
         raise ValueError(f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})")
     if compte["solde"] + montant > SOLDE_MAX:
@@ -64,7 +64,7 @@ def deposer(compte, montant):
 
 
 def retirer(compte, montant):
-    """Effectue un retrait. Lève ValueError si l'opération est refusée."""
+    """Effectue un retrait. Lève ValueError si refusé."""
     if montant < MONTANT_MIN:
         raise ValueError(f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})")
     frais = calculer_frais_retrait(montant)
@@ -80,7 +80,7 @@ def retirer(compte, montant):
 
 
 def envoyer(comptes, num_source, num_dest, montant):
-    """Effectue un transfert. Lève ValueError si l'opération est refusée."""
+    """Effectue un transfert. Lève ValueError si refusé."""
     if num_dest not in comptes:
         raise ValueError("Destinataire introuvable")
     if num_dest == num_source:
@@ -109,7 +109,7 @@ def envoyer(comptes, num_source, num_dest, montant):
 
 
 def afficher_historique(compte, tri="date"):
-    """Affiche l'historique numéroté et le total des frais."""
+    """Affiche l'historique et le total des frais."""
     transactions = list(compte["historique"])
     if tri == "montant":
         transactions.sort(key=lambda transaction: transaction["montant"], reverse=True)
@@ -133,7 +133,7 @@ def afficher_historique(compte, tri="date"):
 
 
 def connexion(comptes):
-    """Demande un numéro jusqu'à ce qu'il existe. Renvoie le numéro."""
+    """Demande un numéro de compte jusqu'à ce qu'il existe."""
     while True:
         numero = input("Numéro de compte : ").strip()
         if numero in comptes:
@@ -142,7 +142,7 @@ def connexion(comptes):
 
 
 def lire_entier(message, minimum):
-    """Lit un entier supérieur ou égal à minimum, en redemandant tant que nécessaire."""
+    """Lit un entier supérieur ou égal à minimum."""
     while True:
         saisie = input(message).strip()
         try:

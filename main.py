@@ -1,4 +1,4 @@
-"""Point d'entrée de PyMoney v0.5."""
+"""Point d'entrée de PyMoney."""
 
 from config import CHEMIN_COMPTES, CHEMIN_EXPORT, MONTANT_MIN, PLAFOND_JOUR
 from operations import (
