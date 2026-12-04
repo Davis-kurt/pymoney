@@ -22,3 +22,8 @@
 ## Documentation
 
 - README simple : présentation, fonctionnalités, structure, installation, utilisation, règles métier, détection de fraude et auteurs.
+
+## Style
+
+- Docstrings raccourcies dans les modules 5 et 6.
+- Suppression des emojis dans les messages du menu.

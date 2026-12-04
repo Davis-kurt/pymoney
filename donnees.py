@@ -1,4 +1,4 @@
-"""Comptes de départ de PyMoney."""
+"""Comptes de départ."""
 
 comptes = {
     "0197123456": {"titulaire": "Awa Kone", "solde": 25_000, "historique": []},

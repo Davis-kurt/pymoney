@@ -1,4 +1,4 @@
-"""Générateur de fausses transactions pour tester et analyser PyMoney."""
+"""Génération de transactions de test."""
 
 import random
 from datetime import datetime, timedelta
@@ -13,14 +13,14 @@ REFERENCE_GRAINE = datetime(2026, 9, 21, 12, 0, 0)
 
 
 def date_aleatoire(jours, reference=None):
-    """Renvoie une date ISO aléatoire dans les `jours` derniers jours."""
+    """Renvoie une date ISO aléatoire dans les derniers jours."""
     reference = reference or datetime.now()
     secondes = random.randint(0, jours * 24 * 3600)
     return (reference - timedelta(seconds=secondes)).isoformat(timespec="seconds")
 
 
 def generer_transactions(comptes, n, jours=30, graine=None):
-    """Ajoute n transactions aléatoires aux historiques des comptes."""
+    """Ajoute n transactions aléatoires aux comptes."""
     if graine is not None:
         random.seed(graine)
         reference = REFERENCE_GRAINE
