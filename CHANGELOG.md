@@ -18,3 +18,8 @@
 - Ajout du menu 6 pour exporter toutes les transactions en CSV.
 - Le générateur charge et sauvegarde désormais `comptes.json`.
 - `comptes.json` et l'export CSV ajoutés au `.gitignore`.
+
+## Documentation
+
+- README complet : présentation, fonctionnalités, architecture, installation, utilisation, règles métier, détection de fraude et auteurs.
+- Badges de stack technique et sommaire cliquable.
