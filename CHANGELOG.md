@@ -30,6 +30,17 @@
 - Ajout des dépendances `pandas` et `matplotlib`.
 - Ajout du jeu de démonstration `transactions.csv` : environ 6 000 transactions, défauts volontaires et compte suspect.
 
+## Module 8 - PyMoney v2.0
+
+- Ajout de `fraude.py` : règles nuit, rafale et montant inhabituel.
+- Ajout de `comptes_a_surveiller` : classement des comptes par nombre d'alertes.
+- Ajout de `rapport.py` : rapport en cinq sections dans la console.
+- Export des transactions en alerte dans `rapport/alertes.csv`.
+- Génération de trois graphiques dans `rapport/`.
+- Numéros de compte masqués dans le rapport.
+- Jeu de démonstration réduit à 20 transactions.
+- Dossier `rapport/` ajouté au `.gitignore`.
+
 ## Documentation
 
 - README simple : présentation, fonctionnalités, structure, installation, utilisation, règles métier, détection de fraude et auteurs.
