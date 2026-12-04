@@ -28,6 +28,7 @@
 - Génération de quatre graphiques PNG dans `graphiques/`.
 - Ajout du menu 8 : export du CSV puis statistiques du compte connecté.
 - Ajout des dépendances `pandas` et `matplotlib`.
+- Ajout du jeu de démonstration `transactions.csv` : environ 6 000 transactions, défauts volontaires et compte suspect.
 
 ## Documentation
 
