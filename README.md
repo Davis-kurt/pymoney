@@ -51,7 +51,7 @@ pymoney/
 | `fraude.py` | règles de détection de fraude |
 | `rapport.py` | rapport opérateur et graphiques |
 
-Le fichier `transactions.csv` est un jeu de démonstration d'environ 6 000 transactions sur trois mois. Il contient volontairement des doublons, des types mal écrits, des montants en texte et des valeurs manquantes pour illustrer le nettoyage, ainsi qu'un compte au comportement suspect pour la détection de fraude.
+Le fichier `transactions.csv` est un petit jeu de démonstration de 20 transactions. Il contient volontairement un doublon, un type mal écrit, un montant en texte et des valeurs manquantes pour illustrer le nettoyage, ainsi qu'un compte au comportement suspect pour la détection de fraude.
 
 ## Installation
 
@@ -116,7 +116,7 @@ Les valeurs sont définies dans `config.py`.
 
 Trois règles sont utilisées :
 
-- transaction nocturne : retrait avant 5 h avec un montant supérieur ou égal à 50 000 FCFA
+- transaction nocturne : transaction avant 5 h avec un montant supérieur ou égal à 50 000 FCFA
 - rafale : au moins 3 transactions en 30 minutes sur le même compte
 - montant inhabituel : montant supérieur à 10 fois la médiane du compte, avec un minimum de 50 000 FCFA
 
