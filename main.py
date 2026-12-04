@@ -222,4 +222,196 @@ while True:
 #   TODO 2.6 : choix invalide
    else:
       print("Choix invalide")
+
+
+                                #Module4  
+ # ===== PyMoney v0.3 =====
+
+MONTANT_MIN    = 100
+SOLDE_MAX      = 2000000
+PLAFOND_JOUR   = 1000000
+TAUX_TRANSFERT = 1   # en %
+GRILLE_RETRAIT = [(5000, 50), (20000, 150), (100000, 400), (500000, 1000)]
+
+comptes = {
+    "0197123456": {"titulaire": "Awa Kone",     "solde": 25000,  "historique": [], "sorties_jour": 0},
+    "0166554433": {"titulaire": "Kofi Mensah",  "solde": 8000,   "historique": [], "sorties_jour": 0},
+    "0152223344": {"titulaire": "Fatou Diallo", "solde": 150000, "historique": [], "sorties_jour": 0},
+}
+
+
+def formater_montant(montant):
+    """Formate un montant : 12000 -> '12 000 FCFA'."""
+    # TODO 
+    return f"{montant:,} FCFA".replace(",", " ")
+
+
+def calculer_frais_retrait(montant):
+    """Renvoie les frais d'un retrait selon la grille, ou None si le montant est trop élevé."""
+    # TODO
+    for limite,frais in GRILLE_RETRAIT:
+       if montant<=limite:
+          return frais
+    return None
+
+
+def calculer_frais_transfert(montant):
+    """Renvoie les frais d'un transfert (1 %, arrondi inférieur)."""
+    # TODO
+    return montant*TAUX_TRANSFERT // 100
+
+
+def ajouter_historique(compte, type_op, montant, frais, contrepartie=None):
+    """Ajoute une transaction à l'historique du compte."""
+    # TODO
+    compte["historique"].append((type_op,montant,frais,contrepartie))
+
+
+def deposer(compte, montant):
+    """Effectue un dépôt. Renvoie (succès, message)."""
+    # TODO
+    if montant < MONTANT_MIN:
+       return False, f"Montant inférieur au minimum({formater_montant(MONTANT_MIN)})"
+    elif compte["solde"] + montant >SOLDE_MAX:
+       return False, f"Solde maximum dépassé({formater_montant(SOLDE_MAX)})"
+    else:
+       compte["solde"]+=montant
+       ajouter_historique(compte,"Dépot",montant,0)
+       return True, f"Dépot de {formater_montant(montant)}"
+
+
+def retirer(compte, montant):
+    """Effectue un retrait. Renvoie (succès, message)."""
+    # TODO
+    if montant<MONTANT_MIN:
+       return False, f"Montant inférieur au minimun ({formater_montant(MONTANT_MIN)})"
+    frais=calculer_frais_retrait(montant)
+    if frais is None:
+       return False, "Retrait refusé : montant trop élevé"
+    if montant+frais>compte["solde"]:
+       return False, "Solde insuffisant"
+    if compte["sorties_jour"]+montant>PLAFOND_JOUR:
+       return False, "Plafond journalier atteint"
+    compte["solde"]-=montant +frais
+    compte["sorties_jour"]+=montant
+    ajouter_historique(compte,"Retrait",montant,frais)
+    return True, f"Retrait de {formater_montant(montant)} (frais : {formater_montant(frais)})"
     
+
+
+def envoyer(comptes, num_source, num_dest, montant):
+    """Effectue un transfert. Renvoie (succès, message)."""
+    # TODO
+    if num_dest not in comptes:
+       return False, "Destinataire introuvable"
+    if num_dest==num_source:
+       return False, "Impossible d'envoyer de l'argent à soi-meme"
+    source=comptes[num_source]
+    dest=comptes[num_dest]
+    if montant< MONTANT_MIN:
+       return False, f"Montant inférieur au minimum ({formater_montant(MONTANT_MIN)})"
+    frais=calculer_frais_transfert(montant)
+    if montant+frais> source["solde"]:
+       return False, f"Solde insuffisant({formater_montant(source['solde'])})"
+    if dest["solde"]+montant>SOLDE_MAX:
+       return False, "Le solde du destinataire dépasserait le maximum autorisé"
+    if source["sorties_jour"]+montant>PLAFOND_JOUR:
+       return False, "Plafond journalier atteint"
+    source["solde"]-=montant+frais
+    dest["solde"]+= montant
+    source["sorties_jour"]+=montant
+    ajouter_historique(source,"Transfert",montant,frais,dest["titulaire"])
+    return True, f"Transfert de {formater_montant(montant)} vers {dest['titulaire']} (frais : {formater_montant(frais)})"
+
+
+def afficher_historique(compte, tri="date"):
+    """Affiche l'historique numéroté et le total des frais."""
+    # TODO
+    transactions=compte["historique"]
+    if tri=="montant":
+       transactions=sorted(transactions,key=montant_de,reverse=True)
+
+    print("--- Historique ---")
+    total_frais=0
+    for i,(type_op,montant,frais,contrepartie) in enumerate(transactions,1):
+       if contrepartie is None:
+        print(f'{i}. {type_op}  {formater_montant(montant)}  frais : {frais}')
+       else:
+          print(f"{i}. {type_op} {formater_montant(montant)}  frais : {frais} vers {contrepartie}")
+       total_frais+=frais
+       i+=1
+    print(f"Total des frais : {formater_montant(total_frais)}")
+
+
+def connexion(comptes):
+    """Demande un numéro jusqu'à ce qu'il existe. Renvoie le numéro."""
+    # TODO
+    while True:
+       numero=input("Numéro de compte : ")
+       if numero in comptes:
+          return numero
+       print("Compte introuvable.")
+
+       #ajout d'une fonction supplémentaire pour la lecture du montant
+
+def lire_montant(texte):
+   saisie=input(texte)
+   if not saisie.isdigit():
+      return None
+   return int(saisie)
+#ajout de la fonction qui donne le montant d'une transaction nécessaire pour la partie bonus du tp
+def montant_de(transaction):
+   return transaction[1]
+
+# ===== Programme principal =====
+# TODO : connexion puis boucle du menu, qui appelle les fonctions et affiche leurs messages
+numero=connexion(comptes)
+compte=comptes[numero]
+print(f"Bienvenue  {compte["titulaire"]} !")
+
+while True:
+   print("1.solde  2.Dépot  3.Retrait  4.Transfert  5.Historique  0.Quitter")
+   choix=input("Votre choix : ")
+   if not choix.isdigit():
+      print("choix invalide")
+      continue
+   choix=int(choix)
+
+   if choix==1:
+      print(f"Solde : {formater_montant(compte['solde'])}")
+      reste=PLAFOND_JOUR-compte["sorties_jour"]
+      print(f"Disponible avant le plafond : {formater_montant(reste)}")
+   elif choix==2:
+      montant= lire_montant("Montant : ")
+      if montant is None:
+         print("⛔ Montant invalide")
+      else:
+         ok, message=deposer(compte,montant)
+         print("✅" if ok else "⛔",message)
+   elif choix==3:
+      montant=lire_montant("Montant : ")
+      if montant is None:
+         print("⛔ Montant invalide")
+      else:
+         ok, message=retirer(compte,montant)
+         print("✅" if ok else "⛔", message)
+   elif choix==4:
+      num_dest=input("Numéro du destinataire : ")
+      montant=lire_montant("Montant : ")
+      if montant is None:
+         print("⛔ Montant invalide")
+      else:
+         ok, message=envoyer(comptes,numero,num_dest,montant)
+         print("✅" if ok else "⛔", message)
+   elif choix==5:
+      print("Trier par : 1.Date d'ajout 2.Montant décroissant ")
+      mode=input("Votre choix : ")
+      if mode=="2":
+         afficher_historique(compte,"montant")
+      else:
+       afficher_historique(compte)
+   elif choix==0:
+      print(f"A bentot {compte['titulaire']} !")
+      break
+   else:
+      print ("choix invalide")
