@@ -19,6 +19,16 @@
 - Le générateur charge et sauvegarde désormais `comptes.json`.
 - `comptes.json` et l'export CSV ajoutés au `.gitignore`.
 
+## Module 7 - PyMoney v1.0
+
+- Ajout de `analyse.py` : chargement et nettoyage complet du CSV exporté.
+- Nettoyage des doublons, des types, des montants en texte, des frais et des titulaires manquants.
+- Recalcul des frais de retrait et de transfert selon les règles métier.
+- Statistiques globales et statistiques par compte.
+- Génération de quatre graphiques PNG dans `graphiques/`.
+- Ajout du menu 8 : export du CSV puis statistiques du compte connecté.
+- Ajout des dépendances `pandas` et `matplotlib`.
+
 ## Documentation
 
 - README simple : présentation, fonctionnalités, structure, installation, utilisation, règles métier, détection de fraude et auteurs.

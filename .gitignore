@@ -29,3 +29,6 @@ comptes.json
 comptes.json.bak
 demo_export.csv
 export_transactions.csv
+
+# === SORTIES GENEREES ===
+graphiques/

@@ -1,5 +1,6 @@
 """Point d'entrée de PyMoney."""
 
+from analyse import afficher_statistiques, charger_transactions, statistiques_compte
 from config import CHEMIN_COMPTES, CHEMIN_EXPORT, MONTANT_MIN, PLAFOND_JOUR
 from operations import (
     afficher_historique,
@@ -23,7 +24,7 @@ def main():
     while True:
         print(
             "1.Solde  2.Dépôt  3.Retrait  4.Transfert  "
-            "5.Historique  6.Exporter CSV  0.Quitter"
+            "5.Historique  6.Exporter CSV  8.Mes stats  0.Quitter"
         )
         choix = lire_entier("Votre choix : ", 0)
 
@@ -66,6 +67,16 @@ def main():
         elif choix == 6:
             nombre = exporter_csv(comptes, CHEMIN_EXPORT)
             print(f"{nombre} transaction(s) exportée(s) vers {CHEMIN_EXPORT}")
+        elif choix == 8:
+            nombre = exporter_csv(comptes, CHEMIN_EXPORT)
+            print(f"{nombre} transaction(s) exportée(s) vers {CHEMIN_EXPORT}")
+            df = charger_transactions(CHEMIN_EXPORT)
+            try:
+                stats = statistiques_compte(df, numero)
+            except ValueError as erreur:
+                print("Erreur :", erreur)
+            else:
+                afficher_statistiques(stats, f"Statistiques de {compte['titulaire']}")
         elif choix == 0:
             print(f"À bientôt {compte['titulaire']} !")
             break
