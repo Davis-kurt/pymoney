@@ -33,6 +33,7 @@ pymoney/
 ├── analyse.py
 ├── fraude.py
 ├── rapport.py
+├── transactions.csv
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -49,6 +50,8 @@ pymoney/
 | `analyse.py` | nettoyage et statistiques avec Pandas |
 | `fraude.py` | règles de détection de fraude |
 | `rapport.py` | rapport opérateur et graphiques |
+
+Le fichier `transactions.csv` est un jeu de démonstration d'environ 6 000 transactions sur trois mois. Il contient volontairement des doublons, des types mal écrits, des montants en texte et des valeurs manquantes pour illustrer le nettoyage, ainsi qu'un compte au comportement suspect pour la détection de fraude.
 
 ## Installation
 
